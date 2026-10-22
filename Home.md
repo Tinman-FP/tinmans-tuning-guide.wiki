@@ -56,7 +56,7 @@ If the printer is mechanically sound and the filament is dry, use this order:
 For a symptom-first route, use the [diagnostic matrix](diagnostic-matrix).
 For unfamiliar terms, use the [glossary](glossary).
 For plain-language slicer controls, start with the [OrcaSlicer and Tinman
-settings reference](guide/11-orca-tinmanx1-settings-reference.md).
+settings reference](11-orca-tinmanx1-settings-reference).
 
 ## The Short Version
 

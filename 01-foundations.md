@@ -132,7 +132,7 @@ fresh project after using them and verify the resulting G-code.
 Do not infer nozzle diameter from the profile name. Verify the installed tool,
 the printer definition, process line widths, and emitted G-code as separate
 pieces of evidence. If they disagree, stop tuning and follow [Profile Integrity
-and Experimental Resets](20-profile-integrity-and-experimental-resets.md).
+and Experimental Resets](20-profile-integrity-and-experimental-resets).
 
 A wrong nozzle assumption can make PA, seam, retraction, line-width, and flow
 experiments appear internally consistent while every accepted number belongs

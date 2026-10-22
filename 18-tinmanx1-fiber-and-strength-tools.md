@@ -352,7 +352,7 @@ metadata all refer to the same fiber.
 
 Wave Overhangs are another TinmanX1-only strength/support tool, but they are not
 a fiber feature. Their complete group-by-group guide is in the [Support
-tab](15-support-tab.md#wave-overhangs). Keep the two systems conceptually
+tab](15-support-tab#wave-overhangs). Keep the two systems conceptually
 separate: wave paths try to support geometry during printing; continuous fiber
 routes try to reinforce the finished part.
 

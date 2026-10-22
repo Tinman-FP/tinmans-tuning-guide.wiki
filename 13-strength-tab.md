@@ -27,7 +27,7 @@ features.
 
 The lens is a comparative visualization, not finite-element analysis or a
 strength certification. See [TinmanX1 fiber and strength
-tools](18-tinmanx1-fiber-and-strength-tools.md) for the model limits.
+tools](18-tinmanx1-fiber-and-strength-tools) for the model limits.
 
 ## Walls
 

@@ -228,4 +228,4 @@ behavior, or production reliability.
 Return to [Foundations](01-foundations) when the identity gate fails. Return
 to [Seams and Surface Quality](08-seams-and-surfaces) when the corrected
 baseline leaves one localized transition. Finish with [Validation and Profile
-Release](09-validation.md) before promoting the machine-specific profile.
+Release](09-validation) before promoting the machine-specific profile.

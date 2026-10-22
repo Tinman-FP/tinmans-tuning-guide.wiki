@@ -3,7 +3,7 @@
 **Version note:** every group below is **Shared 2.4.2**. Source comparison found
 no TinmanX1-only Quality controls in the stated baseline. TinmanX1 adds related
 tools elsewhere, especially [Strength Lens, fiber planning, and Wave
-Overhangs](18-tinmanx1-fiber-and-strength-tools.md).
+Overhangs](18-tinmanx1-fiber-and-strength-tools).
 
 For Orca 2.5 alpha's precise seams and changed wall generation, versus Tinman's
 selected scarf fix, consult the [current upgrade comparison](21-slicer-upgrades-and-calibration-changes).
