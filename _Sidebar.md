@@ -28,6 +28,7 @@
 - [Slicer Upgrades and Calibration Changes](21-slicer-upgrades-and-calibration-changes)
 - [Filament and Printer Settings](22-filament-and-printer-settings)
 - [Application and Project Help](23-application-and-project-help)
+- [3DBenchy: Official References and Evidence-Based Grading](24-benchy-inspection-and-measurement)
 - [Diagnostic Matrix](diagnostic-matrix)
 - [Glossary](glossary)
 

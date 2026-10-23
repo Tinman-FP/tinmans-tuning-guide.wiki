@@ -143,6 +143,7 @@ defending a value for a defined setup.
 | [Filament and printer settings](22-filament-and-printer-settings) | Material identity, thermal settings, machine contracts, scripts, tools, and dependencies |
 | [Application and project help](23-application-and-project-help) | Profile sync, import/export, changes, and preferences |
 | [Diagnostic matrix](diagnostic-matrix) | Symptom-to-cause triage |
+| [3DBenchy inspection and measurement](24-benchy-inspection-and-measurement) | Official features, nominal dimensions, and evidence-based grading |
 | [Glossary](glossary) | Definitions and formulas |
 | [Experiment log](experiment-log) | Reusable test record |
 | [Release checklist](profile-release-checklist) | Final profile audit |
