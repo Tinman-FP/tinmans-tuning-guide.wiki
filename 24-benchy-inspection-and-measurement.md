@@ -1,5 +1,10 @@
 # 3DBenchy: Official References and Evidence-Based Grading
 
+> **At a glance**
+> - **Decide:** whether a Benchy passes as a baseline print
+> - **Test:** the official features and nominal dimensions, measured after cooling
+> - **Keep:** a graded record of what passed and what did not, not a score
+
 Source review: 2026-10-22. This chapter uses the original single-part
 #3DBenchy by Creative Tools, designed by Daniel Noree. Official references:
 [features](https://www.3dbenchy.com/features/),
@@ -36,7 +41,7 @@ separate protocol, not a substitute for quality inspection.
 
 ## Official Feature Checks
 
-![Inspection locations and evidence limits. Original schematic by Codex/OpenAI for William Tinney, CC BY 4.0; feature descriptions from the official 3DBenchy website. Not an official drawing or a passing-print reference.](https://raw.githubusercontent.com/Tinman-FP/tinmans-tuning-guide/main/assets/benchy-inspection-map.png)
+![Inspection locations and evidence limits. Original schematic by Codex/OpenAI for the guide, CC BY 4.0; feature descriptions from the official 3DBenchy website. Not an official drawing or a passing-print reference.](https://raw.githubusercontent.com/Tinman-FP/tinmans-tuning-guide/main/assets/benchy-inspection-map.png)
 
 | Feature | Inspect on the fully cooled boat |
 | --- | --- |
@@ -54,14 +59,12 @@ These checks paraphrase the official feature descriptions. Deep open bands,
 missing perimeter segments, or a distorted chimney are not explained merely
 by normal shallow-roof stair stepping.
 
-
-
 ## Official Nominal Dimensions at 100% Scale
 
 All linear values below are millimeters. They are nominal design values,
 not tolerances. Use the official linked drawings to locate measurement faces.
 
-![Overall envelope, roof faces and chimney measurement locations. Original schematic by Codex/OpenAI for William Tinney, CC BY 4.0, using official nominal dimensions. Schematic only: use instruments on the cooled specimen, not the illustration.](https://raw.githubusercontent.com/Tinman-FP/tinmans-tuning-guide/main/assets/benchy-dimension-locator.png)
+![Overall envelope, roof faces and chimney measurement locations. Original schematic by Codex/OpenAI for the guide, CC BY 4.0, using official nominal dimensions. Schematic only: use instruments on the cooled specimen, not the illustration.](https://raw.githubusercontent.com/Tinman-FP/tinmans-tuning-guide/main/assets/benchy-dimension-locator.png)
 
 | Item | Nominal |
 | --- | --- |
@@ -69,9 +72,9 @@ not tolerances. Use the official linked drawings to locate measurement faces.
 | Roof front-to-rear faces | 23.00 |
 | Chimney bore / top outside diameter / blind depth | 3.00 / 7.00 / 11.00 |
 | Cargo rim height above base | 15.50 |
-| Cargo outside / inside / depth | 12.00 x 10.81 / 8.00 x 7.00 / 9.00 |
+| Cargo outside / inside / depth | 12.00 × 10.81 / 8.00 × 7.00 / 9.00 |
 | Bow hawsepipe bore / flange depth | 4.00 / 0.30 |
-| Front rectangular window | 10.50 x 9.50 |
+| Front rectangular window | 10.50 × 9.50 |
 | Rear window bore / outside / flange depth | 9.00 / 12.00 / 0.30 |
 | Stern sign and lettering relief | 0.10 |
 | Bow overhang / roof slope, relative to horizontal | 40 degrees / 5.5 degrees |
@@ -107,15 +110,13 @@ a cosmetically perfect boat before temperature tuning. Use
 and the earliest affected prerequisite. Later dimensional, surface, and
 representative validation stages still require their own evidence.
 
-
-
 ## Photographed Foundation Failure: Do Not Grade by Completion Alone
 
-![Rejected foundation example: a completed Elegoo PET-CF Benchy with open-looking chimney bands and irregular cabin tracks. Photograph: William Tinney, IMG_6231, 2026-10-22. Model: Daniel Noree / Creative Tools, 3DBenchy.com. This is a defect example, not an official reference print.](https://raw.githubusercontent.com/Tinman-FP/tinmans-tuning-guide/main/assets/field-tests/pet-cf-benchy-foundation-bands.jpg)
+![Rejected foundation example: a completed Elegoo PET-CF Benchy with open-looking chimney bands and irregular cabin tracks. Photograph: the guide's maintainer, IMG_6231, 2026-10-22. Model: Daniel Noree / Creative Tools, 3DBenchy.com. This is a defect example, not an official reference print.](https://raw.githubusercontent.com/Tinman-FP/tinmans-tuning-guide/main/assets/field-tests/pet-cf-benchy-foundation-bands.jpg)
 
 The photographed boat completed on a Qidi Plus4 with a Micro Swiss CM2
-0.6 mm nozzle, 0.24 mm body layers, 0.30 mm first layer, 275 C nozzle,
-100 C bed, 50 C chamber target, flow 1.00, PA 0 and a 3 mm3/s diagnostic
+0.6 mm nozzle, 0.24 mm body layers, 0.30 mm first layer, 275 °C nozzle,
+100 °C bed, 50 °C chamber target, flow 1.00, PA 0 and a 3 mm3/s diagnostic
 volumetric cap. These are recorded experimental conditions, not recommended
 settings or an accepted tune. Other views of this specimen show hull and
 opening irregularities as well.
@@ -133,7 +134,7 @@ before choosing a one-variable comparison.
 The inspection and dimension locators are original explanatory schematics,
 not copies of the official website's drawings and not replacement CAD/STL
 files. Editable SVG sources and publication PNGs are retained in `assets`.
-The field photograph was made and supplied by William Tinney; publication
+The field photograph was made and supplied by the guide's maintainer; publication
 conversion removes device/location metadata without altering the specimen.
 
 Daniel Noree designed #3DBenchy while at Creative Tools. Paulo Kiefe named it

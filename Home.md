@@ -6,78 +6,96 @@
 
 # Tinmans Tuning Guide
 
-A source-backed, printer-neutral handbook for building reliable FFF/FDM
-filament profiles.
-
-**[Download the complete linked PDF](https://github.com/Tinman-FP/tinmans-tuning-guide/blob/main/output/pdf/Tinmans-Tuning-Guide.pdf)**
+A practical, evidence-based handbook for tuning FFF/FDM filament profiles,
+written alongside real tuning runs on real printers.
 
 **[Read the Tinmans Tuning Guide Wiki](https://github.com/Tinman-FP/tinmans-tuning-guide/wiki)**
+· **[Download the complete linked PDF](https://github.com/Tinman-FP/tinmans-tuning-guide/blob/main/output/pdf/Tinmans-Tuning-Guide.pdf)**
 
 Slicer downloads:
 
 - [Download the latest official OrcaSlicer release](https://github.com/SoftFever/OrcaSlicer/releases/latest)
 - [Download public Tinman](https://github.com/Tinman-FP/Tinman/releases)
 
-Release pages move forward over time. The settings reference states the exact
-versions and source revisions used for this edition.
-
-**October 19, 2026 update:** this edition distinguishes public Tinman
-2026.10.19 Preview 5, stable OrcaSlicer 2.4.2, and OrcaSlicer 2.5.0-alpha.
-Preview 5's packaged macOS calibration checks and cross-platform build results
-are documented separately from physical printer validation.
-It covers the new nozzle-aware calibration, flow-limited VFA, PA validation,
-and upload diagnostics, with deferred alpha features identified separately.
-TinmanX1 is the private experimental test bed, not the public download.
-Read [Slicer Upgrades and Calibration Changes](21-slicer-upgrades-and-calibration-changes)
-before carrying a profile or an old calibration result into a newer build.
+**November 2026 edition (1.2.0).** This edition is written for Tinman on its
+OrcaSlicer 2.5.1 base and checked against Tinman's source on 2026-11-21. It
+adds a chapter on [running Tinman's calibration tests](25-running-tinman-calibrations)
+and their traps, and [four complete worked examples](26-worked-examples)
+from PCTG, PET-CF and ABS tuning runs on a Creality K2 Plus, a Prusa CORE One+
+INDX, a Qidi Plus4 and a Snapmaker U1. Several earlier statements were
+corrected; see the [changelog](https://github.com/Tinman-FP/tinmans-tuning-guide/blob/main/CHANGELOG.md). Edition 1.2 is a design pass:
+every chapter opens with an "At a glance" box, every test has a photograph or
+diagram, and the settings reference is set out as tables. Public Tinman previews older than
+the 2.5.1 base may show different dialogs; see
+[Slicer Upgrades](21-slicer-upgrades-and-calibration-changes).
 
 This guide explains what to tune, why the order matters, how to read each test,
-and how to preserve evidence so a good profile can be reproduced instead of
+and how to keep enough evidence that a good profile can be reproduced instead of
 rediscovered. It is written for ordinary Cartesian, CoreXY, delta, bedslinger,
 direct-drive, Bowden, single-tool, and multi-tool printers. Slicer and firmware
 names vary, but the physical problems are the same.
 
 ## Start Here
 
-If the printer is mechanically sound and the filament is dry, use this order:
+![The tuning path, steps 0 to 10: what each step decides, the Tinman Calibration menu item it uses, and the value it keeps. Original diagram, CC BY 4.0.](https://raw.githubusercontent.com/Tinman-FP/tinmans-tuning-guide/main/assets/tuning-path.png)
 
-1. [Define the baseline](01-foundations).
-2. [Verify profile, tool, and nozzle identity](20-profile-integrity-and-experimental-resets).
-3. [Condition the filament and tune temperature](02-conditioning-and-temperature).
-4. [Find a safe maximum volumetric flow](03-volumetric-flow).
-5. [Tune pressure or linear advance](04-pressure-advance).
-6. [Tune global and feature-specific flow](05-flow-ratio).
-7. [Balance cooling, bridges, and retraction](06-cooling-and-retraction).
-8. [Correct dimensions and fit](07-dimensional-accuracy).
-9. [Refine seams and surfaces](08-seams-and-surfaces).
-10. [Separate acceleration, input-shaping, and VFA evidence](19-motion-diagnostics).
-11. [Validate and release the profile](09-validation).
+If the printer is mechanically sound, this is the whole process on one page.
+Each step keeps one value; the next step builds on it. Follow the links for the
+detail.
+
+**0. Decide what "good enough" means.** Write three to five pass marks before
+printing anything: bonding, stringing, bridges, dimensions.
+[How](00-how-to-use-this-guide#step-0-decide-what-good-enough-means)
+
+1. **Prove the baseline.** Clean nozzle, clean plate, a first layer you have
+   measured with calipers, and the right nozzle selected in the slicer. With a
+   new filament, the first print is a stock 3DBenchy at 100 %, graded with
+   [chapter 24](24-benchy-inspection-and-measurement).
+   [Foundations](01-foundations) ·
+   [profile identity](20-profile-integrity-and-experimental-resets)
+2. **Dry the spool and name it.** Record how it was dried. A new roll or a new
+   color is a new filament until a test print says otherwise.
+   [Conditioning](02-conditioning-and-temperature)
+3. **Temperature:** **Calibration > Temperature** over the maker's range plus a
+   step each way. Keep the coolest band that bonds well and is not an end
+   band. [Temperature](02-conditioning-and-temperature#run-the-tower-in-tinman)
+4. **Maximum volumetric speed:** **Calibration > Max flowrate**. Keep
+   0.90–0.95 of the flow where defects start.
+   [Volumetric flow](03-volumetric-flow)
+5. **Pressure advance:** a **PA Tower** to find the band, then a **PA
+   Pattern** at your real speeds and accelerations. Keep the lowest value with
+   sharp corners. [Pressure advance](04-pressure-advance)
+6. **Flow ratio:** **Calibration > Flow ratio > YOLO**. New value = current
+   **plus** the best coupon's label. If all coupons look the same, keep the
+   current value. [Flow ratio](05-flow-ratio)
+7. **Cooling, bridges, retraction:** a bridge-and-overhang model, then
+   **Calibration > Retraction**, confirmed on a real part.
+   [Cooling and retraction](06-cooling-and-retraction)
+8. **Dimensions:** measure frames of several sizes. Proportional error goes in
+   **Shrinkage (XY)**; a constant error goes in contour compensation.
+   [Dimensional accuracy](07-dimensional-accuracy)
+9. **Seams and surfaces**, one change per print.
+   [Seams and surfaces](08-seams-and-surfaces) ·
+   [motion tests](19-motion-diagnostics) if the texture depends on
+   speed or direction
+10. **Validate and release** with [VAL01](09-validation#val01-functional-bracket-and-fit-coupon),
+    the functional bracket and fit coupon, sliced fresh from the saved profile.
+    Only when every check passes, rename `CANDIDATE` to `TUNED`.
+    [Validation](09-validation)
+
+**Before your first calibration in Tinman,** read the one-page
+[safe recipe](25-running-tinman-calibrations#the-safe-recipe): the
+tests change the filament you last opened for editing, and their objects start
+on filament 1.
+
+A step that fails sends you back to the earliest step that could cause the
+failure, not forward. When a step shows nothing (every coupon looks the same,
+no strings at any length), that is a result: keep the current value and move
+on.
 
 For a symptom-first route, use the [diagnostic matrix](diagnostic-matrix).
-For unfamiliar terms, use the [glossary](glossary).
-For plain-language slicer controls, start with the [OrcaSlicer and Tinman
-settings reference](11-orca-tinmanx1-settings-reference).
-
-## The Short Version
-
-```mermaid
-flowchart TD
-    A[Machine baseline] --> B[Dry and identify filament]
-    B --> C[Temperature]
-    C --> D[Maximum volumetric flow]
-    D --> E[Pressure or linear advance]
-    E --> F[Global flow ratio]
-    F --> G[Cooling and bridges]
-    G --> H[Retraction and travel]
-    H --> I[Dimensions and tolerances]
-    I --> J[Seams and surfaces]
-    J --> K[Representative validation print]
-```
-
-Later tests depend on earlier ones. A temperature change can alter melt flow,
-pressure response, stringing, and layer adhesion. A pressure-advance change can
-alter corners and seams. Dimensional compensation should therefore come after
-the extrusion system is stable.
+For unfamiliar terms, use the [glossary](glossary). For every slicer
+control, start with the [settings reference](11-orca-tinmanx1-settings-reference).
 
 ## Five Rules That Prevent Most Tuning Mistakes
 
@@ -101,8 +119,10 @@ That fifth rule is crucial:
 There is no universal best temperature, flow ratio, retraction distance, or
 pressure-advance value. The result depends on the exact filament, color, lot,
 moisture state, nozzle, hotend, extruder, layer geometry, speed, acceleration,
-cooling, and chamber conditions. This guide provides a method for finding and
-defending a value for a defined setup.
+cooling, and chamber conditions. The worked examples show this plainly: one
+PCTG product tuned to four different temperatures, MVS values and PA values on
+four printers. This guide provides a method for finding and defending a value
+for a defined setup.
 
 ## Safety
 
@@ -113,23 +133,24 @@ defending a value for a defined setup.
 - Some materials release irritating or hazardous emissions. Use suitable local
   exhaust or enclosure ventilation for the material and environment.
 - Dry filament only within the limits of its spool, packaging, and manufacturer.
+- Wear eye protection when breaking test parts.
 
 ## Repository Contents
 
 | File | Purpose |
 | --- | --- |
-| [How to use this guide](00-how-to-use-this-guide) | Test design, evidence, and decision rules |
+| [How to use this guide](00-how-to-use-this-guide) | Pass marks, test design, evidence, and stop rules |
 | [Foundations](01-foundations) | Mechanical, slicer, first-layer, and bed-adhesion baseline |
-| [Conditioning and temperature](02-conditioning-and-temperature) | Moisture, temperature towers, adhesion |
+| [Conditioning and temperature](02-conditioning-and-temperature) | Drying, temperature towers, a simple bond check |
 | [Volumetric flow](03-volumetric-flow) | Melt-capacity ceiling and speed conversion |
-| [Pressure advance](04-pressure-advance) | Pressure lag, test reading, firmware notes |
-| [Flow ratio](05-flow-ratio) | Global and feature-specific extrusion |
-| [Cooling and retraction](06-cooling-and-retraction) | Cooling tradeoffs, bridges, travel artifacts |
-| [Dimensional accuracy](07-dimensional-accuracy) | Scale, offsets, holes, elephant foot |
-| [Seams and surfaces](08-seams-and-surfaces) | Seam diagnosis and surface refinement |
-| [Validation](09-validation) | Acceptance tests and profile release |
-| [Material families](10-material-families) | Material-specific starting priorities |
-| [Settings reference and versions](11-orca-tinmanx1-settings-reference) | Scope, version basis, and Orca/TinmanX1 difference labels |
+| [Pressure advance](04-pressure-advance) | Tower, pattern, chamber effects, firmware notes |
+| [Flow ratio](05-flow-ratio) | YOLO and Pass tests, their arithmetic, feature flow |
+| [Cooling and retraction](06-cooling-and-retraction) | Cooling model, bridges, retraction towers that never string |
+| [Dimensional accuracy](07-dimensional-accuracy) | Shrinkage versus offsets, holes, elephant foot |
+| [Seams and surfaces](08-seams-and-surfaces) | Seam tests and top-surface path defects |
+| [Validation](09-validation) | Acceptance, naming, versioning, and release |
+| [Material families](10-material-families) | Material priorities with field results |
+| [Settings reference and versions](11-orca-tinmanx1-settings-reference) | Scope, version basis, and difference labels |
 | [Quality tab](12-quality-tab) | Geometry, walls, surfaces, seams, and precision |
 | [Strength tab](13-strength-tab) | Shells, infill, structural paths, and Strength Lens |
 | [Speed tab](14-speed-tab) | Feature speeds, acceleration, jerk, and transitions |
@@ -138,12 +159,14 @@ defending a value for a defined setup.
 | [Others tab](17-others-tab) | Adhesion, special modes, output, and scripts |
 | [TinmanX1 fiber and strength tools](18-tinmanx1-fiber-and-strength-tools) | Process, filament, and machine fiber controls |
 | [Motion diagnostics](19-motion-diagnostics) | Acceleration towers, input shaping, VFA, and a worked field example |
-| [Profile integrity and experimental resets](20-profile-integrity-and-experimental-resets) | Tool/nozzle identity, false baselines, machine-specific profiles, and a photographed FibreSeek reset |
-| [Slicer upgrades and calibration changes](21-slicer-upgrades-and-calibration-changes) | Tinman Preview 5 versus Orca 2.5 alpha, migration, changed generators, and revalidation |
-| [Filament and printer settings](22-filament-and-printer-settings) | Material identity, thermal settings, machine contracts, scripts, tools, and dependencies |
+| [Profile integrity and experimental resets](20-profile-integrity-and-experimental-resets) | Tool/nozzle identity, false baselines, machine-specific profiles |
+| [Slicer upgrades and calibration changes](21-slicer-upgrades-and-calibration-changes) | The OrcaSlicer 2.5.1 base, Tinman changes, re-testing after updates |
+| [Filament and printer settings](22-filament-and-printer-settings) | Material identity, thermal settings, machine contracts, scripts, tools |
 | [Application and project help](23-application-and-project-help) | Profile sync, import/export, changes, and preferences |
-| [Diagnostic matrix](diagnostic-matrix) | Symptom-to-cause triage |
 | [3DBenchy inspection and measurement](24-benchy-inspection-and-measurement) | Official features, nominal dimensions, and evidence-based grading |
+| [Running Tinman's calibration tests](25-running-tinman-calibrations) | Every Calibration-menu test, the safe recipe, and known issues |
+| [Worked examples](26-worked-examples) | Four complete tuning runs, wrong turns included |
+| [Diagnostic matrix](diagnostic-matrix) | Symptom-to-cause triage |
 | [Glossary](glossary) | Definitions and formulas |
 | [Experiment log](experiment-log) | Reusable test record |
 | [Release checklist](profile-release-checklist) | Final profile audit |
@@ -159,13 +182,13 @@ Every accepted value should have:
 - the exact printer, tool, nozzle, material, and filament condition;
 - the exact project or sliced G-code;
 - a list of fixed variables and the one changed variable;
-- photographs in a repeatable orientation;
+- photographs in a repeatable orientation, or caliper readings;
 - measurements taken after the part fully cooled;
 - an explicit decision: `candidate`, `accepted`, `rejected`, or `superseded`.
 
 The [experiment template](experiment-log) is designed for this.
 
-## Rebuild the PDF
+## Rebuild the PDF and Wiki
 
 The [wiki publication instructions](https://github.com/Tinman-FP/tinmans-tuning-guide/blob/main/wiki/README.md) describe how to keep the
 GitHub Wiki and Tinman's setting-help destinations synchronized with this source.
@@ -187,6 +210,7 @@ The original text and diagrams in this repository are licensed under
 [CC BY 4.0](https://github.com/Tinman-FP/tinmans-tuning-guide/blob/main/LICENSE). Source projects retain their own licenses. See
 [CREDITS.md](CREDITS) and [SOURCES.md](SOURCES) for attribution.
 
-Project initiated and experimentally informed by William Tinney. Researched,
-written, organized, and published with Codex by OpenAI. No source author,
-project, or company listed here has endorsed this guide.
+Project initiated and experimentally informed by the Tinman project's maintainer. Researched,
+written, organized, and published with Codex by OpenAI; the November 2026
+edition was revised with Claude by Anthropic. No source author, project, or
+company listed here has endorsed this guide.

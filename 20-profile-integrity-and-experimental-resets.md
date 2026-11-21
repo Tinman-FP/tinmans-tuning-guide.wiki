@@ -1,5 +1,10 @@
 # Profile Integrity and Experimental Resets
 
+> **At a glance**
+> - **Decide:** whether the setup you are testing is the one you think
+> - **Test:** the identity gate: tool, nozzle, profiles and final G-code
+> - **Keep:** machine-specific, compatibility-gated profiles
+
 A controlled test is only controlled when the printer, tool, nozzle, filament,
 and process geometry are the ones the experiment claims to use. A slicer can
 display a familiar profile name while inherited values, a stale project,
@@ -45,22 +50,22 @@ Do not begin fine tuning until all six checks agree.
 
 ## Isolate Concurrent Slicer Sessions
 
-When several printers are being tuned at once, do not reuse one live slicer
-process for more than one physical print. Open a distinct application instance
-with its own project and state for each job, and name the output after the
-machine, material, tool, and purpose. A fresh project inside a shared process
-is not always sufficient: cached tool assignments, inherited materials, and
-queued uploads can survive between projects.
+When several printers are being tuned at once, keep each job's state separate.
+Give each job its own project, named after the machine, material, tool, and
+purpose, and select its printer, process and filament explicitly before slicing.
+A fresh project is not always enough: cached tool assignments, inherited
+materials, and queued uploads can survive between projects, so check the
+selections again before every slice.
 
-Record the session owner, exact app path, process ID and launch time, data
-directory, physical printer, and job/project/G-code identity. The owner saves
-required evidence and closes only that proven instance when the job completes,
-fails, is canceled, or is abandoned. Verify it exited. An active or paused job
-retains its session; carry monitoring and cleanup responsibility through a
-handoff. A retry gets a fresh instance, not another user's live window.
+Do not run two copies of the slicer on the same data folder at the same time.
+In Tinman a second window on the same data folder could not open the Print or
+Settings dialogs, and one copy's save can overwrite another's prepared project.
+If several people or tools share one installation, take turns: one job at a
+time, from opening the project to confirming the upload. For fully separate
+work, use a separate installation with its own data folder.
 
-An isolated data directory is not proof of profile freshness. Compare its
-resolved profiles with the authoritative library and machine's tuning record
+An isolated data folder is not proof of profile freshness. Compare its resolved
+profiles with your saved, authoritative profiles and the machine's tuning record
 before slicing. Recheck selection after imports, synchronization, calibration
 generation, resets, and reopening. Do not resolve ambiguity by silently
 substituting a generic or another machine's tune.
@@ -125,15 +130,15 @@ The trials taught useful local lessons:
 
 Those are valid observations about the failure mode, but they were not valid
 profile-acceptance results. A later audit found that the coupons had been
-sliced as if the plastic tool used a `0.6 mm` nozzle, with `0.30 mm` layers and
-approximately `0.60/0.63 mm` outer/inner line widths. The installed plastic
-tool and the machine configuration identified that nozzle as `0.4 mm`.
+sliced as if the plastic tool used a 0.6 mm nozzle, with 0.30 mm layers and
+approximately 0.60/0.63 mm outer/inner line widths. The installed plastic
+tool and the machine configuration identified that nozzle as 0.4 mm.
 
 ![A rejected FibreSeek seam trial made under the mismatched 0.6 mm process assumption. Staggering distributed the disturbed transition across a broad wall region. This photograph is diagnostic evidence, not an accepted profile result.](https://raw.githubusercontent.com/Tinman-FP/tinmans-tuning-guide/main/assets/field-tests/fibreseek-seam-mismatched-0p6-staggered.jpeg)
 
-The experiment was reset on the same geometry with the true `0.4 mm` plastic
-tool, `0.20 mm` layers, `0.40/0.42 mm` outer/inner line widths, the established
-`0.030` pressure-advance value, inner-before-outer walls, an aligned rear seam,
+The experiment was reset on the same geometry with the true 0.4 mm plastic
+tool, 0.20 mm layers, 0.40/0.42 mm outer/inner line widths, the established
+0.030 pressure-advance value, inner-before-outer walls, an aligned rear seam,
 and no scarf, stagger, or wipe. The broad disturbed zone collapsed into one
 narrow, straight, repeatable seam while the surrounding wall remained smooth.
 
@@ -169,22 +174,28 @@ and enclosure.
 Use a distinct profile for each validated machine/tool/nozzle combination:
 
 ```text
-Filament: STATUS | Machine ID | Nozzle mm | Brand Product Material | rNN
-Process: STATUS | Machine ID | Nozzle mm | Brand Product Material | Layer mm Purpose | rNN
+Filament: STATUS - Machine ID - Nozzle mm - Brand Product Material - rNN
+Process: STATUS - Machine ID - Nozzle mm - Brand Product Material - Layer mm Purpose - rNN
 ```
 
-Compatibility-gate the profile to that printer definition. Preserve the
-generic or supplier profile as a parent or untouched reference. Do not let a
-tuned FibreSeek profile silently appear as a valid choice for another printer.
+Compatibility-gate the profile to that printer definition, or use Tinman's
+**Printer scope** when saving. Preserve the generic or supplier profile as a
+parent or untouched reference. Do not let a tuned FibreSeek profile silently
+appear as a valid choice for another printer.
 
 Use a stable physical machine ID, not merely a model shared by several printers.
 Include color, formulation, or hardware variants when their tuning differs.
 For example:
 
 ```text
-TUNED | Qidi Plus4 | 0.6mm | Elegoo PET-CF | r01
-TUNED | Qidi Plus4 | 0.6mm | Elegoo PET-CF | 0.24mm Quality | r01
+TUNED - Qidi Plus4 - 0.6mm - Elegoo PET-CF - r14
+TUNED - Qidi Plus4 - 0.6mm - Elegoo PET-CF - 0.24mm Production - r25
 ```
+
+Separate the parts with ` - `. Earlier editions used `|`, but profiles are
+saved as files and Windows does not allow `|` in file names; Tinman's save
+dialog once refused such names outright. The full rules are in
+[Name, Version and Promote](09-validation#name-version-and-promote).
 
 Use `CANDIDATE` during partial validation, `TUNED` only after the required
 sequence and representative validation for that exact setup, and
@@ -205,8 +216,6 @@ Do not leave an obsolete generic or Copy preset looking equally recommended
 for that scope. Preserve stock parents, generics needed by other machines,
 dependent presets, and profiles recorded by active jobs. Resolve dependencies
 before changing shared entries; never delete the only backup.
-
-
 
 ## Promotion Gate
 

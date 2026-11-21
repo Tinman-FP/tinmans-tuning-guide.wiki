@@ -1,9 +1,16 @@
 # Filament and Printer Settings
 
+> **At a glance**
+> - **Decide:** where a value belongs: printer, filament or process
+> - **Test:** the identity, temperature and machine-contract sections
+> - **Keep:** hardware facts in the printer profile, material facts in the filament
+
 Machine settings describe installed hardware and firmware. Filament settings
 describe how one material behaves on that hardware. Verify the resolved machine,
 tool, nozzle, filament, and process together before changing a value. See the
 [identity gate](20-profile-integrity-and-experimental-resets).
+
+![Where each tuned value lives in Tinman's filament settings, and which test fills it. Original schematic, CC BY 4.0, drawn from Tinman's source labels.](https://raw.githubusercontent.com/Tinman-FP/tinmans-tuning-guide/main/assets/filament-settings-map.png)
 
 ## Filament Identity and Physical Properties
 
@@ -30,6 +37,23 @@ temperature is plate- and material-specific. Initial-layer and later-layer
 values have different roles. An active chamber target requires compatible
 hardware, firmware, and start G-code; a saved number alone does not prove the
 chamber reaches that target.
+
+In Tinman the chamber fields are on **Filament > Print chamber temperature**:
+**Activate temperature control**, a **Target**, and a **Minimal** temperature.
+What they do depends on the printer's start G-code. On one printer a non-zero
+minimal temperature makes the start code hold the bed hot until the chamber
+warms; on another the "chamber control" only runs fans to cool the chamber
+toward the target, because the printer has no chamber heater.
+
+The printer can also act on its own. A Prusa CORE One+ opened its top vent at
+the start of every print because the printer's *own* filament entry for that
+material had a low chamber target, whatever the slicer sent; its chamber fans
+then started partway through a print and changed the pressure-advance reading
+(see [Pressure Advance](04-pressure-advance#the-chamber-changes-pa)).
+Check the printer's own filament and chamber settings, not only the slicer's.
+
+On multi-material plates, many printer profiles set the bed from the hottest
+filament used. Check the bed temperature the G-code actually uses.
 
 Judge adhesion, distortion, extrusion consistency, and strength together. Keep
 temperatures within the material and hardware limits. Follow
