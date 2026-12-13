@@ -48,9 +48,7 @@
 
 ## More
 
-- [Credits](CREDITS)
-- [<p align="center">](Home)
-- [Sources and Further Reading](SOURCES)
+- [Using This Guide with PrusaSlicer](27-prusaslicer)
 
 [Experiment Log](experiment-log) · [Release Checklist](profile-release-checklist)
 [Sources](SOURCES) · [Credits](CREDITS)
