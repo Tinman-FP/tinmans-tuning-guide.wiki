@@ -19,10 +19,22 @@ Slicer downloads:
 - [Download PrusaSlicer](https://github.com/prusa3d/PrusaSlicer/releases)
   ([using this guide with PrusaSlicer](27-prusaslicer))
 
-**December 2026 edition (1.3.0).** This edition is written for Tinman
-Preview 8 (`v2026.12.12-preview.8`), still on its OrcaSlicer 2.5.1 base,
+**Since edition 1.3.0.** The pages here are newer than the 1.3.0 PDF. They cover
+Tinman Preview 9 (`v2026.12.14-preview.9`), what Tinman has gained since, and
+OrcaSlicer 2.5.4, reviewed on 2026-12-23. New are the
+[adaptive pressure advance](04-pressure-advance) and
+[adaptive layer height](12-quality-tab) tests,
+[mixed nozzle sizes](16-multimaterial-tab#mixed-nozzle-sizes),
+[where to put the prime tower](16-multimaterial-tab#where-the-tower-stands),
+[material slots](23-application-and-project-help#material-slots-at-send-time),
+[Max layer time step](08-seams-and-surfaces#max-layer-time-step), and
+lessons from a nylon and a PC-PBT run that are still open. The
+[changelog](https://github.com/Tinman-FP/tinmans-tuning-guide/blob/main/CHANGELOG.md) lists everything.
+
+**December 2026 edition (1.3.0).** That edition was written for Tinman
+Preview 8 (`v2026.12.12-preview.8`), on the same OrcaSlicer 2.5.1 base,
 checked against Tinman's source on 2026-12-12, with OrcaSlicer 2.5.2 and 2.5.3
-reviewed for differences. It adds what three weeks of tuning runs on a
+reviewed for differences. It added what three weeks of tuning runs on a
 Creality K2 Plus, a Prusa CORE One+ INDX, a Prusa CORE One L+, a Qidi Plus 4
 and a Snapmaker U1 taught: bridge sag measured two ways, walls printed over
 bridges, a third dimensional error model, annealed parts, VAL01 on new
@@ -165,17 +177,17 @@ for a defined setup.
 | [Strength tab](13-strength-tab) | Shells, infill, structural paths, and Strength Lens |
 | [Speed tab](14-speed-tab) | Feature speeds, acceleration, jerk, and transitions |
 | [Support tab](15-support-tab) | Conventional, tree, raft, and TinmanX1 Wave Overhang support |
-| [Multimaterial tab](16-multimaterial-tab) | Prime towers, assignments, purge, and interlocking |
+| [Multimaterial tab](16-multimaterial-tab) | Prime towers, mixed nozzle sizes, assignments, purge, and interlocking |
 | [Others tab](17-others-tab) | Adhesion, special modes, output, and scripts |
 | [TinmanX1 fiber and strength tools](18-tinmanx1-fiber-and-strength-tools) | Process, filament, and machine fiber controls |
 | [Motion diagnostics](19-motion-diagnostics) | Acceleration towers, input shaping, VFA, and a worked field example |
 | [Profile integrity and experimental resets](20-profile-integrity-and-experimental-resets) | Tool/nozzle identity, false baselines, machine-specific profiles |
-| [Slicer upgrades and calibration changes](21-slicer-upgrades-and-calibration-changes) | The OrcaSlicer 2.5.1 base, OrcaSlicer 2.5.2 and 2.5.3, Tinman changes, re-testing after updates |
+| [Slicer upgrades and calibration changes](21-slicer-upgrades-and-calibration-changes) | The OrcaSlicer 2.5.1 base, OrcaSlicer 2.5.2 to 2.5.4, Tinman changes, re-testing after updates |
 | [Filament and printer settings](22-filament-and-printer-settings) | Material identity, thermal settings, machine contracts, scripts, tools |
 | [Application and project help](23-application-and-project-help) | Profile sync, import/export, changes, and preferences |
 | [3DBenchy inspection and measurement](24-benchy-inspection-and-measurement) | Official features, nominal dimensions, and evidence-based grading |
 | [Running Tinman's calibration tests](25-running-tinman-calibrations) | Every Calibration-menu test, the Tuning Guide tests, the safe recipe, and known issues by build |
-| [Worked examples](26-worked-examples) | Eight complete tuning runs on four printers, wrong turns included |
+| [Worked examples](26-worked-examples) | Nine tuning runs on four printers, wrong turns included |
 | [Using this guide with PrusaSlicer](27-prusaslicer) | Where each tuned value lives in PrusaSlicer, and how to run the guide's tests there |
 | [Diagnostic matrix](diagnostic-matrix) | Symptom-to-cause triage |
 | [Glossary](glossary) | Definitions and formulas |
